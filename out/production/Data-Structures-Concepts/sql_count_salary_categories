@@ -1,0 +1,22 @@
+WITH cte AS
+(SELECT account_id , income ,
+CASE WHEN income<20000 AND income>=0 THEN 'Low Salary'
+     WHEN income>50000 THEN 'High Salary'
+     ELSE 'Average Salary' END AS category
+FROM Accounts
+
+UNION ALL
+
+SELECT 1 AS account_id , NULL AS income, 'Low Salary' as category
+
+UNION ALL
+
+SELECT 1 AS account_id , NULL AS income, 'Average Salary' as category
+
+UNION ALL
+
+SELECT 1 AS account_id , NULL AS income, 'High Salary' as category)
+
+SELECT category, COUNT(income IS NOT NULL)-1 AS accounts_count
+FROM cte
+GROUP BY category
