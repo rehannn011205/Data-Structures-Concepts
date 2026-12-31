@@ -1,3 +1,5 @@
+package Data_Structures_Concepts;
+
 public class Strategy_Design_Pattern {
     static void main() {
          Robot robo = new Robot(new Can_Walkable(),new Non_Talkable(),new Moderate_Speed(),new Can_Flyable());
